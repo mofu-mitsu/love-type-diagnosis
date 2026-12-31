@@ -128,7 +128,7 @@
   <script src="script.js"></script>
 
 <details id="tool-about" style="max-width:760px;margin:2.5em auto;padding:0 1.2em;font-size:15px;line-height:1.9;text-align:left;border-top:1px solid rgba(128,128,128,.35);">
-<summary style="cursor:pointer;padding:1em 0;font-weight:bold;font-size:1.05em;">このツールについて（使い方・よくある質問）</summary>
+<summary style="cursor:pointer;padding:.6em 0;font-size:.8em;font-weight:500;opacity:.7;letter-spacing:.02em;">このツールについて（使い方・よくある質問）</summary>
 <div style="padding-bottom:1.5em;">
 <h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">ソシオニクス4タイプ恋愛診断とは</h2>
 <p style="margin:0 0 1em;">ソシオニクスの考え方をもとに、恋愛のときの自分の立ち位置を「侵略者・犠牲者・保護者・子ども」の4つから見ていく診断です。2部構成で、選択と部屋探索の両方から読みます。</p>
@@ -138,6 +138,14 @@
 <dl style="margin:0 0 1em;"><dt style="font-weight:bold;margin-top:.8em;">ソシオニクスを知らなくても使えますか</dt><dd style="margin:.2em 0 0 0;">使えます。知識がなくても選べる質問にしています。</dd><dt style="font-weight:bold;margin-top:.8em;">結果は保存されますか</dt><dd style="margin:.2em 0 0 0;">ページを閉じると消えます。画像で保存してください。</dd></dl>
 <p style="font-size:.85em;opacity:.75;margin:1.5em 0 0;">入力した内容はお使いの端末内（ブラウザ）で処理され、当サイトのサーバーには送信されません。アクセス解析のためGoogle Analyticsを利用しています。詳しくは<a href="https://mofu-mitsu.github.io/policy.html" style="color:inherit;">プライバシーポリシー</a>をご覧ください。</p>
 </div>
-</details>
+</details><script>(function(){var d=document.getElementById('tool-about');if(!d)return;
+function vis(el){if(!el)return false;if(el.hasAttribute('hidden'))return false;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0)return false;return el.getClientRects().length>0;}
+var S=[],A=document.querySelectorAll('[id]');for(var i=0;i<A.length;i++){if(/^(start|title)[-_]?screen$/i.test(A[i].id))S.push(A[i]);}
+if(!S.length)return;var t=0,l=0;
+function sync(){t=0;l=Date.now();var on=false;for(var i=0;i<S.length;i++){if(vis(S[i])){on=true;break;}}d.style.display=on?'':'none';}
+function q(){if(t)return;var w=Date.now()-l;if(w>120){sync();}else{t=setTimeout(function(){t=0;sync();},120);}}
+sync();
+try{new MutationObserver(q).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}catch(e){}
+setInterval(function(){if(!t)sync();},800);})();</script>
 </body>
 </html>
