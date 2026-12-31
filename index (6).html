@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTX973GET"></script>
+  <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GNTX973GET');
+  </script>
+  <!-- ★ SEO＆OGP メタタグ ★ -->
+  <title>ソシオニクス 4タイプ恋愛診断💓 | 侵略者・犠牲者・保護者・子ども</title>
+  <meta name="description" content="あなたのソシオニクス的な恋愛スタイル（侵略者・犠牲者・保護者・子ども）を診断！特殊ギミック搭載の本格的ロールプレイ診断です。">
+  
+  <!-- OGP (X / Twitter / LINE共有用) -->
+  <meta property="og:title" content="ソシオニクス 4タイプ恋愛診断💓">
+  <meta property="og:description" content="あなたのソシオニクス的な恋愛スタイルを暴く！特殊ギミック搭載の本格的ロールプレイ診断です。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mofu-mitsu.github.io/love-type-diagnosis">
+  <meta property="og:image" content="https://mofu-mitsu.github.io/love-type-diagnosis/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <!-- 絵文字ファビコン💓 -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%%22 y=%2250%%22 style=%22dominant-baseline:central;text-anchor:middle;font-size:90px;%22>💓</text></svg>">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1330533639940949"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <header><h1><i class="fa-solid fa-heart-pulse"></i> 恋愛スタイル診断</h1></header>
+
+    <main>
+      <section id="start-screen" class="screen active">
+        <div class="start-box">
+          <!-- ホームへ戻るリンク -->
+          <a href="https://mofu-mitsu.github.io/lab.html" class="home-link"><i class="fa-solid fa-house"></i> ホームへ戻る</a>
+          
+          <h2>あなたの恋愛での「素顔」を暴きます！</h2>
+          <div class="identity-input-box">
+            <label for="type-input"><i class="fa-solid fa-pen-nib"></i> あなたの自認タイプ（任意）</label>
+            <input type="text" id="type-input" placeholder="例：INTJ、5w6、LII など">
+          </div>
+          <button id="start-btn" class="btn btn-large">診断をスタート！</button>
+        </div>
+      </section>
+
+      <section id="checkbox-screen" class="screen">
+        <h2><i class="fa-regular fa-square-check"></i> Part 1: 直感でチェック！</h2>
+        <div id="checkbox-container"></div>
+        <button id="to-room-btn" class="btn">次へ（お部屋探索へ）</button>
+      </section>
+
+      <section id="room-screen" class="screen">
+        <div id="gauge-container">
+          <h3>📊 現在の傾向</h3>
+          <div class="gauge-row"><span>⚔️ 侵略</span><div class="bar-bg"><div id="bar-aggressor" class="bar aggressor"></div></div></div>
+          <div class="gauge-row"><span>⛓️ 犠牲</span><div class="bar-bg"><div id="bar-victim" class="bar victim"></div></div></div>
+          <div class="gauge-row"><span>🍵 保護</span><div class="bar-bg"><div id="bar-caring" class="bar caring"></div></div></div>
+          <div class="gauge-row"><span>🧸 子ども</span><div class="bar-bg"><div id="bar-childlike" class="bar childlike"></div></div></div>
+        </div>
+
+        <h2><i class="fa-solid fa-magnifying-glass"></i> Part 2: お部屋探索</h2>
+        <p id="room-guide">気になるアイテムや人物（全7個）をタップ！</p>
+        
+        <div id="room">
+          <button class="room-item" id="item-phone">📱</button>
+          <button class="room-item" id="item-table">🍱</button>
+          <button class="room-item" id="item-door">🚪</button>
+          <button class="room-item" id="item-sofa">🛋️</button>
+          <button class="room-item" id="item-darling">👩🏻‍💻</button>
+          <button class="room-item" id="item-pc">💻</button>
+          <button class="room-item" id="item-eye">👁️</button>
+
+          <div id="item-bug">🐛</div>
+          <div id="bug-speech" class="hidden"></div>
+        </div>
+        
+        <button id="submit-btn" class="btn hidden">診断結果を見る！</button>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div id="capture-area">
+          <h2>🎉 診断結果</h2>
+          <div id="result-identity" class="result-identity"></div>
+          <div id="result-content"></div>
+        </div>
+
+        <div class="share-actions">
+          <button id="save-img-btn" class="btn action-btn" style="background:#0984e3;"><i class="fa-solid fa-camera"></i> 画像保存</button>
+          <button id="share-nav-btn" class="btn action-btn" style="background:#2d3436;"><i class="fa-solid fa-share-nodes"></i> シェアする</button>
+        </div>
+
+        <div id="img-output-area" class="hidden">
+          <p style="color:#e17055; font-weight:bold; font-size:14px;"><i class="fa-solid fa-mobile-screen"></i> スマホの人は下の画像を【長押し】して保存してね！</p>
+          <img id="result-image" src="" alt="診断結果" style="max-width:100%; border:2px solid #ccc; border-radius:8px;">
+        </div>
+
+        <button id="retry-btn" class="btn" style="margin-top:20px;">もう一度診断する</button>
+
+        <!-- ★ NEW! 理想診断への動線バナー ★ -->
+        <div style="margin-top: 40px; padding: 25px 20px; background: #fdfbfb; border: 2px dashed #0984e3; border-radius: 12px; text-align: center; box-sizing: border-box;">
+          <p style="color: #0984e3; font-weight: bold; font-size: 15px; margin: 0 0 15px 0;">
+            ＼ あなたが惹かれる「本当の理想」も暴いてみる？ ／
+          </p>
+          <a href="https://mofu-mitsu.github.io/ideal-partner-diagnosis/" class="btn" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe); text-decoration: none; display: block; margin: 0; box-sizing: border-box; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);">
+            <i class="fa-solid fa-vial-circle-check"></i> 理想のソシオ恋愛診断 へ！
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-overlay" class="hidden"><div id="modal-content"></div></div>
+  <div id="custom-alert" class="hidden">
+    <div class="alert-box">
+      <div id="alert-msg"></div>
+      <button id="alert-close" class="btn" style="margin-top:15px;">くやしい</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+<details id="tool-about" style="max-width:760px;margin:2.5em auto;padding:0 1.2em;font-size:15px;line-height:1.9;text-align:left;border-top:1px solid rgba(128,128,128,.35);">
+<summary style="cursor:pointer;padding:.6em 0;font-size:.8em;font-weight:500;opacity:.7;letter-spacing:.02em;">このツールについて（使い方・よくある質問）</summary>
+<div style="padding-bottom:1.5em;">
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">ソシオニクス4タイプ恋愛診断とは</h2>
+<p style="margin:0 0 1em;">ソシオニクスの考え方をもとに、恋愛のときの自分の立ち位置を「侵略者・犠牲者・保護者・子ども」の4つから見ていく診断です。2部構成で、選択と部屋探索の両方から読みます。</p>
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">使い方</h2>
+<ol style="padding-left:1.5em;margin:0 0 1em;"><li>自認タイプがあれば任意で入れます。</li><li>Part 1で直感でチェックしていきます。</li><li>Part 2で部屋の中のアイテムや人物（全7個）をタップします。</li><li>結果が出たら画像保存かシェアができます。</li></ol>
+<h2 style="font-size:1.05em;margin:1.4em 0 .5em;letter-spacing:.02em;">よくある質問</h2>
+<dl style="margin:0 0 1em;"><dt style="font-weight:bold;margin-top:.8em;">ソシオニクスを知らなくても使えますか</dt><dd style="margin:.2em 0 0 0;">使えます。知識がなくても選べる質問にしています。</dd><dt style="font-weight:bold;margin-top:.8em;">結果は保存されますか</dt><dd style="margin:.2em 0 0 0;">ページを閉じると消えます。画像で保存してください。</dd></dl>
+<p style="font-size:.85em;opacity:.75;margin:1.5em 0 0;">入力した内容はお使いの端末内（ブラウザ）で処理され、当サイトのサーバーには送信されません。アクセス解析のためGoogle Analyticsを利用しています。詳しくは<a href="https://mofu-mitsu.github.io/policy.html" style="color:inherit;">プライバシーポリシー</a>をご覧ください。</p>
+</div>
+</details><script>(function(){var d=document.getElementById('tool-about');if(!d)return;
+function vis(el){if(!el)return false;if(el.hasAttribute('hidden'))return false;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)===0)return false;return el.getClientRects().length>0;}
+var S=[],A=document.querySelectorAll('[id]');for(var i=0;i<A.length;i++){if(/^(start|title)[-_]?screen$/i.test(A[i].id))S.push(A[i]);}
+if(!S.length)return;var t=0,l=0;
+function sync(){t=0;l=Date.now();var on=false;for(var i=0;i<S.length;i++){if(vis(S[i])){on=true;break;}}d.style.display=on?'':'none';}
+function q(){if(t)return;var w=Date.now()-l;if(w>120){sync();}else{t=setTimeout(function(){t=0;sync();},120);}}
+sync();
+try{new MutationObserver(q).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}catch(e){}
+setInterval(function(){if(!t)sync();},800);})();</script>
+</body>
+</html>
